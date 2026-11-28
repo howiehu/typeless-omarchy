@@ -63,7 +63,7 @@ const typelessOmarchyShowUpdatePolicy = () => {
   const zh = _0x375e04.getLocale().startsWith('zh');
   return _0x47aeda.showMessageBox({type:'info',title:'Typeless',buttons:[zh?'确定':'OK'],
     message:zh?'Typeless 通过包管理器更新':'Typeless updates are managed through packages',
-    detail:zh?'请通过 Omarchy 的 AUR 更新流程更新 typeless-bin，并安装与之匹配的 Typeless-Omarchy。当前兼容层已验证官方 2.2.0 和 2.2.1 的指定构建；新构建需先完成适配验证。':'Update typeless-bin through the Omarchy AUR workflow and use a matching Typeless-Omarchy release. This compatibility layer validates the qualified official 2.2.0 and 2.2.1 builds; new builds require compatibility validation.'});
+    detail:zh?'请通过 Omarchy 的 AUR 更新流程更新 typeless-bin，并安装与之匹配的 Typeless-Omarchy。当前兼容层已验证官方 2.2.0、2.2.1 和 2.5.0 的指定构建；新构建需先完成适配验证。':'Update typeless-bin through the Omarchy AUR workflow and use a matching Typeless-Omarchy release. This compatibility layer validates the qualified official 2.2.0, 2.2.1 and 2.5.0 builds; new builds require compatibility validation.'});
 };
 '''
 UPDATER_HOOK = UPDATER_ANCHOR + """if(typelessOmarchyConfigureUpdates({
@@ -186,8 +186,8 @@ def patch_220(archive):
                STARTUP: (AUTOSTART_ROUTER + startup.replace(AUTOSTART_ANCHOR, AUTOSTART_HOOK)).encode()}
     return changed
 
-def build221_profile():
-    spec = importlib.util.spec_from_file_location('typeless_build221', Path(__file__).with_name('build221.py'))
+def load_profile(name):
+    spec = importlib.util.spec_from_file_location('typeless_' + name, Path(__file__).with_name(name + '.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -198,12 +198,14 @@ def patch_sources(archive):
     try:
         if MAIN in names:
             return patch_220(archive)
-        profile = build221_profile()
+        if 'package.json' in names and json.loads(archive.read('package.json')).get('version') == '2.5.0':
+            return load_profile('build250').patch(archive, globals())
+        profile = load_profile('build221')
         if profile.MAIN in names:
             return profile.patch(archive, globals())
     except KeyError as error:
         raise ValueError('Unsupported Typeless build; required module missing: ' + str(error)) from error
-    raise ValueError('Unsupported Typeless build; no qualified 2.2.0/2.2.1 profile matches')
+    raise ValueError('Unsupported Typeless build; no qualified 2.2.0/2.2.1/2.5.0 profile matches')
 
 
 def prepare(cache):
@@ -211,7 +213,7 @@ def prepare(cache):
     changed = patch_sources(archive)
     vendor_stat = (VENDOR / 'typeless').stat()
     archive_stat = archive.path.stat()
-    key = sha(Path(__file__).read_bytes() + Path(__file__).with_name('build221.py').read_bytes() + str((vendor_stat.st_ino, vendor_stat.st_size, vendor_stat.st_mtime_ns,
+    key = sha(Path(__file__).read_bytes() + b''.join(Path(__file__).with_name(file).read_bytes() for file in ('build221.py', 'build250.py', 'renderer250.py')) + str((vendor_stat.st_ino, vendor_stat.st_size, vendor_stat.st_mtime_ns,
               archive_stat.st_ino,archive_stat.st_size,archive_stat.st_mtime_ns)).encode())[:24]
     cache.mkdir(parents=True, exist_ok=True, mode=0o700)
     final = cache / key

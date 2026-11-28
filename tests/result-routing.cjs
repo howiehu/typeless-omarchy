@@ -2,23 +2,34 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(process.argv[2], 'utf8');
-const v221 = source.includes('ta=async(_0x52d5ad,_0xf39fb3)');
-const marker = v221 ? 'ta=async(' : 'ra=async(';
-const start = source.indexOf(marker);
-const end = source.indexOf(v221 ? ',dr=async' : ',ur=async', start);
-if (start < 0 || end < 0) throw Error('Unsupported vendor result handler');
+const profiles = [
+  { marker:'na=async(_0x54f13c,_0x32fe6e)', end:',ur=async', context:'fr',
+    onboarding:'_0x583048', insert:'_0xcc3f61', log:'pe', record:'pr',
+    mode:'_0x42169d', blocked:'hr', card:'_0x27caf6' },
+  { marker:'ta=async(_0x52d5ad,_0xf39fb3)', end:',dr=async', context:'ur',
+    onboarding:'_0x3401b2', insert:'_0x5dca96', log:'fe', record:'hr',
+    mode:'_0x3d2f7d', blocked:'fr', card:'_0x49f861' },
+  { marker:'ra=async(', end:',ur=async', context:'fr',
+    onboarding:'_0x1a6f57', insert:'_0x3d4afa', log:'fe', record:'pr',
+    mode:'_0x17fbcd', blocked:'hr', card:'_0x814f0e' },
+];
+const profile = profiles.find(p => source.includes(p.marker));
+if (!profile) throw Error('Unsupported vendor result handler');
+const start = source.indexOf(profile.marker);
+const end = source.indexOf(profile.end, start);
+if (end < 0) throw Error('Unsupported vendor result handler');
 const handler = source.slice(start + 3, end);
 async function run(focused, editable, blocked) {
   const seen = { insert: 0, card: 0 };
   const context = vm.createContext({
     window: { ipcRenderer: { invoke: async () => focused } },
-    [v221 ? 'ur' : 'fr']: async () => [{}, {input_capabilities: {is_editable: editable}}],
-    [v221 ? '_0x3401b2' : '_0x1a6f57']: () => false,
-    [v221 ? '_0x5dca96' : '_0x3d4afa']: async () => { seen.insert++; },
-    fe: () => {}, [v221 ? 'hr' : 'pr']: () => {},
-    [v221 ? '_0x3d2f7d' : '_0x17fbcd']: {VOICE_COMMAND:'voice_command'},
-    [v221 ? 'fr' : 'hr']: async () => !blocked,
-    [v221 ? '_0x49f861' : '_0x814f0e']: async () => { seen.card++; },
+    [profile.context]: async () => [{}, {input_capabilities: {is_editable: editable}}],
+    [profile.onboarding]: () => false,
+    [profile.insert]: async () => { seen.insert++; },
+    [profile.log]: () => {}, [profile.record]: () => {},
+    [profile.mode]: {VOICE_COMMAND:'voice_command'},
+    [profile.blocked]: async () => !blocked,
+    [profile.card]: async () => { seen.card++; },
   });
   const fn = vm.runInContext('(' + handler + ')', context);
   await fn({refinedText:'Synthetic answer',userPrompt:'Synthetic question',webMetadata:{}}, '');

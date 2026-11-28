@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-11-28
+
+- Qualify the Typeless 2.5.0 x86_64 runtime and renderer on Omarchy 4.5.0. See [desktop verification](docs/typeless-2.5.0.md) and [ARM availability](docs/arm-linux.md).
+
 ## 0.5.2 — 2026-10-24 — release
 
 - Fix a 0.5.0 regression that hung Omarchy's Super+K source scanner: its callable-table API proxy never terminates under `ipairs`. Skip compositor integration before any runtime operations when the real window enumeration function is absent.

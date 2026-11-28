@@ -5,7 +5,7 @@ import unittest
 root = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('prepare',root/'runtime/prepare.py')
 m = importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-p = m.build221_profile()
+p = m.load_profile("build221")
 class ProfileTest(unittest.TestCase):
     def test_guarded_221_profile_and_changed_anchor_refusal(self):
         sources={p.MAIN:(' '.join([p.AUTOSTART_ANCHOR,p.DESKTOP_ANCHOR,p.HUD_ANCHOR,p.UPDATER_ANCHOR])).encode(),

@@ -14,7 +14,7 @@ import sys
 root = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('runtime_prepare',root/'runtime/prepare.py')
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-SUPPORTED = ('2.2.0','2.2.1')
+SUPPORTED = ('2.2.0','2.2.1','2.5.0')
 
 def feed_version(text):
     matches=re.findall(r'^version:\s*[\'\"]?([0-9]+(?:\.[0-9]+){2})[\'\"]?\s*$',text,re.M)

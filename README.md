@@ -1,9 +1,11 @@
 # Typeless-Omarchy
 
+[2.5.0 desktop verification](docs/typeless-2.5.0.md) · [ARM Linux availability](docs/arm-linux.md)
+
 [![Build and test](https://github.com/howiehu/typeless-omarchy/actions/workflows/ci.yml/badge.svg)](https://github.com/howiehu/typeless-omarchy/actions/workflows/ci.yml)
 [![Original contributions: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Independent compatibility tools for the official Typeless Linux app on Omarchy, Hyprland and Fcitx5. **Release 0.5.2, x86_64; tested with Typeless 2.2.1; 2.2.0 patch profile retained.** This project is not affiliated with or endorsed by Typeless or Omarchy.
+Independent compatibility tools for the official Typeless Linux app on Omarchy, Hyprland and Fcitx5. **Release 0.6.0 for x86_64. Includes a Typeless 2.5.0 profile for Omarchy 4.5.0 alongside the 2.2.0 and 2.2.1 profiles.** This project is not affiliated with or endorsed by Typeless or Omarchy.
 
 [中文说明](README.zh-CN.md) · [Releases](https://github.com/howiehu/typeless-omarchy/releases) · [Technical report](docs/upstream-report.md) · [Validation](docs/validation.md)
 
@@ -38,7 +40,7 @@ Install the official `typeless-bin` separately through Omarchy's AUR installer. 
 Install the build dependencies with your package manager: `base-devel`, `cmake`, `fcitx5`, `json-c`, `glib2`, `python`, `dbus`, `systemd`, `desktop-file-utils`, `lua` (tests) and `git`. Then, as your regular desktop user:
 
 ```sh
-git clone --branch v0.5.2 --depth 1 https://github.com/howiehu/typeless-omarchy.git
+git clone --branch v0.6.0 --depth 1 https://github.com/howiehu/typeless-omarchy.git
 cd typeless-omarchy
 python tools/stage-package.py /tmp/typeless-package
 cd /tmp/typeless-package
@@ -73,7 +75,7 @@ The vendor expects a `typeless-voice` input endpoint, but the inspected Linux pa
 
 The launcher exposes a private `gdbus` adapter for one exact `CurrentInputMethod` query, only to its recorded parent process and while the bridge socket responds. The virtual endpoint is visible to the vendor helper; the actual selected engine stays unchanged. Unrelated calls execute the system `gdbus`. Global PATH and the Fcitx D-Bus service are not replaced.
 
-Answer recovery needs a small application-side change. At launch, `runtime/prepare.py` selects an exact-fingerprint vendor profile (four modules for 2.2.0, three for 2.2.1) and builds a private runtime copy under `${XDG_CACHE_HOME:-~/.cache}/typeless-omarchy/runtime/`. It copies the executable, links unchanged resources, and rewrites only that profile's files in a private ASAR archive with updated integrity metadata. A private main-process status request checks the bridge before the Ask Anything replace handler inserts. No eligible context means showing the original answer card; a focused editable context preserves the vendor handler.
+Answer recovery needs a small application-side change. At launch, `runtime/prepare.py` selects an exact-fingerprint vendor profile (four modules for 2.2.0, three each for 2.2.1 and 2.5.0) and builds a private runtime copy under `${XDG_CACHE_HOME:-~/.cache}/typeless-omarchy/runtime/`. It copies the executable, links unchanged resources, and rewrites only that profile's files in a private ASAR archive with updated integrity metadata. A private main-process status request checks the bridge before the Ask Anything replace handler inserts. No eligible context means showing the original answer card; a focused editable context preserves the vendor handler.
 
 A separate startup-command transformation changes only the executable written to the vendor autostart entry when compatibility mode is active. The filename, flags and official enabled/disabled handling are preserved.
 
