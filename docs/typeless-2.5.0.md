@@ -9,3 +9,9 @@ Verified on Omarchy 4.5.0-3, Hyprland 0.56.2-4 and Fcitx 5.1.23-1. After install
 Before restarting, the 2.2.1 process had no registered tray item. The new 2.5.0 process owned an Active StatusNotifierItem. On Omarchy 4.5 the tray places unpinned items in its drawer. Pin the official item using the tray manager to keep it visible. Pinning is a per-user preference. The Electron item ID may be shared by other Electron applications. The original loss of registration has no confirmed trigger. A fresh speech/provider cycle, tray click, watcher restart recovery and fresh-account login were not verified during this upgrade.
 
 See [ARM Linux availability](arm-linux.md) for the vendor artifacts checked and the native qualification prerequisites.
+
+## Tray Quit crashes on native Wayland
+
+M10 failed on November 28, 2026. Choosing Quit from the tray terminated the Typeless 2.5.0 main process with SIGSEGV. The unmodified x86_64 vendor binary and the 0.6.0 compatibility runtime reproduced the same fault in separate offline test sessions with empty profiles. Each used native Wayland, software rendering and the same startup flags. The test sent the click to the real application's exported D-Bus menu item labeled Quit. Both Crashpad dumps matched the original desktop incident at executable offset `0x312be84`, reading address `0x1ac`. This reproduces the failure without the compatibility layer. The trigger under other rendering backends remains untested.
+
+Run [QA case M10](qa.md#3-manual-end-to-end-gate) on subsequent builds and record the process exit status for both variants.

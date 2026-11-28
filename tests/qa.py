@@ -31,6 +31,7 @@ class QaReportTest(unittest.TestCase):
             saved = json.loads(data)
             self.assertEqual(saved['automated_status'], 'fail')
             self.assertEqual(saved['release_acceptance'], 'pending_manual')
+            self.assertEqual(saved['manual']['M10-tray-quit'], 'not_run')
             self.assertTrue(all(x == 'not_run' for x in saved['manual'].values()))
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
             with self.assertRaises(FileExistsError):

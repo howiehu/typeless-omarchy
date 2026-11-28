@@ -17,7 +17,7 @@ import time
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL = ('M01-mixed-input', 'M02-confirm-cancel', 'M03-hud-pointer',
           'M04-result-card', 'M05-menu-autostart', 'M06-login-onboarding',
-          'M07-update-policy', 'M08-audio-restore', 'M09-rollback')
+          'M07-update-policy', 'M08-audio-restore', 'M09-rollback', 'M10-tray-quit')
 
 
 def capture(command):

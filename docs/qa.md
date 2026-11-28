@@ -65,6 +65,17 @@ Use synthetic, non-private phrases. Record each result as `pass`, `fail`, `block
 | M07 | Leave app idle, then use About's manual update check. | No recurring updater popup; package-policy explanation; no vendor Debian download/install. Do not attempt installation on the host. |
 | M08 | Play browser audio, note per-stream mute state; with official background-mute enabled, dictate then stop normally; repeat with cancel, then with setting disabled. | Enabled setting restores each stream's original mute state after both normal paths; disabled setting leaves audio alone. Preserve intentionally muted streams and original settings. Observe once more after normal app exit. |
 | M09 | On a disposable profile, perform setup, repeat repair, make a subsequent menu edit, then remove integration. | Idempotent repair, user edits retained/refused as documented, managed changes reversible, official files intact. |
+| M10 | On a disposable Wayland desktop with its own session bus, start the official binary in the foreground with the flags below. Choose **Quit** from its tray menu. Repeat with the compatibility launcher on a fresh profile. | Both main processes exit with status 0. Record both statuses. A missing Quit item, timeout, or vanished icon alone cannot establish a clean exit. |
+
+For M10, ensure each launch is the only Typeless instance in its session. In Bash, run the following commands on their respective test desktops. Read the status immediately after the tray action. A second launch that forwards to a running instance gives a misleading status.
+
+```sh
+/opt/Typeless/typeless --ozone-platform=wayland --disable-gpu --system-startup-silent-launch --password-store=basic
+echo "$?"
+# In the separate compatibility session
+/usr/bin/typeless-omarchy --system-startup-silent-launch --password-store=basic
+echo "$?"
+```
 
 For M08 use `pactl -f json list sink-inputs` locally before/during/after to compare the actual browser streams (IDs can change). Do not publish raw audio/application metadata. A stream being unmuted while idle does not prove restoration. Abnormal-exit/mute recovery is a separate optional investigation on a disposable session, never a forced crash on the working desktop. This project does not claim that incident fixed.
 
@@ -84,7 +95,7 @@ Input methods / monitor arrangement / rendering mode:
 Official release notes reviewed (links, date, relevant changes or unavailable):
 Headless report / CI URL / exact package build result:
 Desktop / input / pointer reports (each method tested):
-M01..M09: status + concise synthetic observation or reason not run
+M01..M10: status + concise synthetic observation or reason not run
 Known failures / scope limitations:
 Acceptance: complete / partial / blocked (reason)
 ```
