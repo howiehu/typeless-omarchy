@@ -1,5 +1,7 @@
 # Typeless-Omarchy
 
+> **暂停主动维护（2026 年 12 月 2 日）。** Omarchy 4.5 已将 [Superwhisper 设为默认语音输入方案](https://superwhisper.com/blog/omarchy)，并提供原生 Fcitx5 文本提交。维护者已切换至官方集成，暂停发布新的兼容层版本及验收后续 Typeless 构建。已有版本、源码和技术报告继续保留。对于新的 Omarchy 环境，如果 Superwhisper 能满足需求，建议直接使用它。[Omarchy 软件包 PR #1294](https://github.com/omacom/omarchy-pkgs/pull/1294) 已由作者撤回。
+
 [2.5.0 桌面验证](docs/typeless-2.5.0.md) · [ARM Linux 发行情况](docs/arm-linux.md)
 
 维护与升级请使用[可复用 QA 流程](docs/qa.md)：统一自动化入口、真实桌面探针、人工验收清单和版本验收模板。自动通过不等于人工端到端验收完成。

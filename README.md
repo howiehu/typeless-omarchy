@@ -1,5 +1,7 @@
 # Typeless-Omarchy
 
+> **Maintenance paused (December 2, 2026).** Omarchy 4.5 ships [Superwhisper as its default dictation backend](https://superwhisper.com/blog/omarchy), including native Fcitx5 text submission. The maintainer has switched to that integration and is pausing new compatibility releases and qualification of future Typeless builds. Existing releases, source code and technical reports remain available. Use Superwhisper for new Omarchy setups if it meets your needs.
+
 [2.5.0 desktop verification](docs/typeless-2.5.0.md) · [ARM Linux availability](docs/arm-linux.md)
 
 [![Build and test](https://github.com/howiehu/typeless-omarchy/actions/workflows/ci.yml/badge.svg)](https://github.com/howiehu/typeless-omarchy/actions/workflows/ci.yml)
@@ -122,7 +124,7 @@ ctest --test-dir build-ci --output-on-failure
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). GUI acceptance tools require the installed vendor app and a desktop session; CI does not claim to prove those GUI behaviors.
 
-The Omarchy packaging contribution is [omacom/omarchy-pkgs#1294](https://github.com/omacom/omarchy-pkgs/pull/1294). Its review/build status is independent of this project's releases. The community package is not yet evidence of acceptance into an official distribution repository.
+The author has withdrawn the proposed Omarchy package, [omacom/omarchy-pkgs#1294](https://github.com/omacom/omarchy-pkgs/pull/1294), as part of the maintenance pause.
 
 ## Copyright, license and third-party rights
 
